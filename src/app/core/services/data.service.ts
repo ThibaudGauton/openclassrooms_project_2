@@ -15,7 +15,6 @@ export class DataService {
 
   /**
    * Returns the olympic data sorted by total number of medals (descending).
-   * The order matters: the country detail route uses the index in this list.
    * Missing or malformed data is normalized (never null, participations always an array).
    */
   getOlympicData(): Observable<Olympic[]> {

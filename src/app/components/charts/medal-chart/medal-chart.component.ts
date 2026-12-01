@@ -77,6 +77,7 @@ const legendLinesPlugin = {
 })
 export class MedalChartComponent implements OnChanges, OnDestroy {
   @Input() countries: string[] = [];
+  @Input() countryIds: number[] = [];
   @Input() sumOfAllMedalsYears: number[] = [];
   public pieChart!: Chart<ChartType, number[], string> | Chart;
 
@@ -130,8 +131,10 @@ export class MedalChartComponent implements OnChanges, OnDestroy {
           if (e.native) {
             const points = this.pieChart.getElementsAtEventForMode(e.native, 'point', { intersect: true }, true);
             if (points.length) {
-              const firstPoint = points[0];
-              this.router.navigate(['country', firstPoint.index]);
+              const countryId = this.countryIds[points[0].index];
+              if (countryId !== undefined) {
+                this.router.navigate(['country', countryId]);
+              }
             }
           }
         }

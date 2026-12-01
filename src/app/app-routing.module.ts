@@ -11,7 +11,7 @@ const routes: Routes = [
     component: DashboardComponent,
   },
   {
-    path : 'country/:index',
+    path : 'country/:id',
     component : CountryDetailComponent
   },
 

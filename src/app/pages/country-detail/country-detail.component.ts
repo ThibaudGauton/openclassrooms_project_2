@@ -30,13 +30,13 @@ export class CountryDetailComponent implements OnInit {
   ngOnInit() {
     this.route.paramMap.pipe(
       switchMap((param: ParamMap) => {
-        const index = Number(param.get('index'));
-        if (!Number.isInteger(index) || index < 0) {
+        const id = Number(param.get('id'));
+        if (!Number.isInteger(id) || id <= 0) {
           this.redirectToNotFound();
           return EMPTY;
         }
         return this.dataService.getOlympicData().pipe(
-          map((data: Olympic[]) => ({data, index}))
+          map((data: Olympic[]) => ({data, id}))
         );
       }),
       catchError(() => {
@@ -44,12 +44,12 @@ export class CountryDetailComponent implements OnInit {
         return EMPTY;
       }),
       takeUntilDestroyed(this.destroyRef)
-    ).subscribe(({data, index}) => {
+    ).subscribe(({data, id}) => {
       if (data.length === 0) {
         this.redirectToErrorPage('No Olympic data is available at the moment.');
         return;
       }
-      const selectedCountry = data[index];
+      const selectedCountry = data.find((olympic: Olympic) => olympic.id === id);
       if (!selectedCountry) {
         this.redirectToNotFound();
         return;

@@ -14,6 +14,7 @@ import {catchError, EMPTY} from "rxjs";
 })
 export class DashboardComponent implements OnInit {
   public countries: string[] = [];
+  public countryIds: number[] = [];
   public sumOfAllMedalsYears: number[] = [];
   public totalCountries: number = 0
   public totalJOs: number = 0
@@ -38,6 +39,7 @@ export class DashboardComponent implements OnInit {
       this.isLoading = false;
       this.totalJOs = new Set(data.flatMap((i: Olympic) => i.participations.map((p: Participation) => p.year))).size;
       this.countries = data.map((i: Olympic) => i.country);
+      this.countryIds = data.map((i: Olympic) => i.id);
       this.totalCountries = this.countries.length;
       this.sumOfAllMedalsYears = data.map((i: Olympic) =>
         i.participations.reduce((acc: number, p: Participation) => acc + (p.medalsCount ?? 0), 0)
